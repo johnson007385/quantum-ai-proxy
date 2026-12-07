@@ -1,0 +1,25 @@
+name = "quantum-ai-proxy"
+main = "src/index.js"
+compatibility_date = "2026-12-07"
+
+# Workers AI binding — tanpa kunci, dipakai sebagai mesin cadangan di Worker.
+[[ai]]
+binding = "AI"
+
+# KV untuk batas per-IP (50 pesan/hari/IP) — DITAMBAH DARI DASHBOARD, bukan di
+# sini: buat namespace di Cloudflare dashboard (Workers & Pages > KV), lalu di
+# Worker ini: Settings > Variables > KV Namespace Bindings > tambahkan dengan
+# variable name RATE_LIMIT_KV. Kalau belum di-binding, Worker tetap jalan
+# (batas per-IP dilewati, kuota upstream yang jadi pengaman).
+#
+# Contoh kalau mau diisi di sini setelah namespace dibuat:
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT_KV"
+# id = "<isi id namespace dari dashboard>"
+
+# Secrets (diisi pemilik akun dari dashboard, TIDAK PERNAH di file ini):
+#   GEMINI_API_KEY       — wajib. Kunci Gemini (AI Studio) yang sama dengan
+#                          NekoChat. Settings > Variables > Add secret.
+#   NARAROUTER_API_KEY   — opsional. Kalau ada, dipakai sebagai cadangan.
+#   OPENROUTER_API_KEY   — opsional. Kalau ada, dipakai sebagai cadangan.
+#   NARAROUTER_BASE_URL  — opsional, default https://router.bynara.id/v1
