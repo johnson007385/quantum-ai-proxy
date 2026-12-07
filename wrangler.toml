@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-12-07"
 
 # Workers AI binding — tanpa kunci, dipakai sebagai mesin cadangan di Worker.
-[[ai]]
+[ai]
 binding = "AI"
 
 # KV untuk batas per-IP (50 pesan/hari/IP) — DITAMBAH DARI DASHBOARD, bukan di
